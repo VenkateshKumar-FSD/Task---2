@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flatten Array</title>
+</head>
+<body>
+  <h2>Flatten Array Example</h2>
+  <p>Enter an array below (example: [1, [2, [3, 4], 5]]):</p>
+  <input type="text" id="arrayInput" value="[1, [2, [3, 4], 5]]">
+  <button onclick="flattenArrayDOM()">Flatten</button>
+  <h3>Output:</h3>
+  <p id="output"></p>
+
+  <script>
+    function flattenArray(arr) {
+      return arr.flat(Infinity);
+    }
+
+    function flattenArrayDOM() {
+      const input = document.getElementById('arrayInput').value;
+      try {
+        const arr = JSON.parse(input);
+        const result = flattenArray(arr);
+        document.getElementById('output').textContent = JSON.stringify(result);
+      } catch (error) {
+        document.getElementById('output').textContent = 'Invalid input! Please enter a valid array.';
+      }
+    }
+  </script>
+</body>
+</html>
